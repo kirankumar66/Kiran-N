@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-primary: #3b82f6;
+  --color-brand-secondary: #8b5cf6;
+  --color-brand-accent: #ec4899;
+  --color-bg-dark: #0f172a;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-dark text-white font-sans antialiased selection:bg-brand-primary/30;
+  }
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+}
+
+.mesh-bg {
+  @apply fixed inset-0 -z-10 bg-bg-dark overflow-hidden;
+  background: 
+    radial-gradient(circle at 20% 30%, #3b82f6 0, transparent 40%),
+    radial-gradient(circle at 80% 20%, #8b5cf6 0, transparent 40%),
+    radial-gradient(circle at 50% 80%, #ec4899 0, transparent 50%);
+}
+
+.skill-ring {
+  background: conic-gradient(#3b82f6 var(--p), rgba(255,255,255,0.1) 0);
+  @apply rounded-full w-16 h-16 flex items-center justify-center relative;
+}
+
+.skill-ring::before {
+  content: '';
+  @apply absolute w-[52px] h-[52px] bg-slate-900 rounded-full;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-blue-400 to-purple-400;
+}
